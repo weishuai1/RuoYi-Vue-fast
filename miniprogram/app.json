@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/copyright/list",
+    "pages/copyright/mine",
+    "pages/copyright/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "软著服务平台",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light"
+  }
+}
+

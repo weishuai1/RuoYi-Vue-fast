@@ -1,0 +1,28 @@
+<view class="card">
+  <view class="row">
+    <input class="input" placeholder="输入关键词筛选" value="{{keyword}}" bindinput="onKeywordInput" />
+    <button class="btn" bindtap="onSearch">搜索</button>
+  </view>
+  <view style="height: 16rpx;"></view>
+  <view class="row">
+    <button class="btn" style="background:#6b7280" bindtap="goBack">返回列表</button>
+  </view>
+</view>
+
+<view wx:if="{{list.length === 0}}" class="card">
+  <view class="muted">暂无数据</view>
+</view>
+
+<view wx:for="{{list}}" wx:key="id" class="card" bindtap="goDetail" data-id="{{item.id}}">
+  <view style="font-weight:600">{{item.title}}</view>
+  <view class="muted" style="margin-top: 10rpx;">关键词：{{item.keywords || '-'}}</view>
+  <view class="muted" style="margin-top: 6rpx;">登记号：{{item.regNo || '-'}}</view>
+  <view class="muted" style="margin-top: 6rpx;">状态：{{item.status === '1' ? '已完成' : '待处理'}}</view>
+</view>
+
+<view wx:if="{{list.length > 0}}" class="card">
+  <view class="muted">
+    已加载 {{list.length}} / {{total}}
+  </view>
+</view>
+

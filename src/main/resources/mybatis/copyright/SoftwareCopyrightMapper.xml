@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.project.copyright.mapper.SoftwareCopyrightMapper">
+
+    <resultMap id="SoftwareCopyrightResult" type="com.ruoyi.project.copyright.domain.SoftwareCopyright">
+        <id     property="id"          column="id" />
+        <result property="title"       column="title" />
+        <result property="keywords"    column="keywords" />
+        <result property="regNo"       column="reg_no" />
+        <result property="ownerUserId" column="owner_user_id" />
+        <result property="status"      column="status" />
+        <result property="description" column="description" />
+        <result property="createBy"    column="create_by" />
+        <result property="createTime"  column="create_time" />
+        <result property="updateBy"    column="update_by" />
+        <result property="updateTime"  column="update_time" />
+        <result property="remark"      column="remark" />
+    </resultMap>
+
+    <sql id="BaseSelect">
+        select id, title, keywords, reg_no, owner_user_id, status, description,
+               create_by, create_time, update_by, update_time, remark
+        from cp_software_copyright
+    </sql>
+
+    <select id="selectSoftwareCopyrightList" resultMap="SoftwareCopyrightResult">
+        <include refid="BaseSelect"/>
+        <where>
+            <if test="keyword != null and keyword != ''">
+                and (
+                    title like concat('%', #{keyword}, '%')
+                    or keywords like concat('%', #{keyword}, '%')
+                    or reg_no like concat('%', #{keyword}, '%')
+                )
+            </if>
+            <if test="ownerUserId != null">
+                and owner_user_id = #{ownerUserId}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectSoftwareCopyrightById" resultMap="SoftwareCopyrightResult">
+        <include refid="BaseSelect"/>
+        where id = #{id}
+        limit 1
+    </select>
+
+    <insert id="insertSoftwareCopyright" parameterType="com.ruoyi.project.copyright.domain.SoftwareCopyright"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into cp_software_copyright
+        (title, keywords, reg_no, owner_user_id, status, description,
+         create_by, create_time, update_by, update_time, remark)
+        values
+        (#{title}, #{keywords}, #{regNo}, #{ownerUserId}, #{status}, #{description},
+         #{createBy}, #{createTime}, #{updateBy}, #{updateTime}, #{remark})
+    </insert>
+
+</mapper>
+
