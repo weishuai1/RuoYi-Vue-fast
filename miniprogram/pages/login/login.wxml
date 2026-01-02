@@ -1,0 +1,24 @@
+<view class="card">
+  <view class="muted">使用若依账号密码登录（演示：admin / admin123）</view>
+</view>
+
+<view class="card">
+  <view class="row">
+    <input class="input" placeholder="用户名" value="{{username}}" bindinput="onUsernameInput" />
+  </view>
+  <view style="height: 16rpx;"></view>
+  <view class="row">
+    <input class="input" placeholder="密码" password value="{{password}}" bindinput="onPasswordInput" />
+  </view>
+  <view style="height: 16rpx;"></view>
+  <view class="row">
+    <input class="input" placeholder="验证码" value="{{code}}" bindinput="onCodeInput" />
+    <image style="width: 220rpx; height: 72rpx; margin-left: 16rpx; border-radius: 12rpx;"
+           mode="aspectFit"
+           src="{{captchaImg}}"
+           bindtap="refreshCaptcha" />
+  </view>
+  <view style="height: 20rpx;"></view>
+  <button class="btn" bindtap="onLogin" loading="{{loading}}">登录</button>
+</view>
+
